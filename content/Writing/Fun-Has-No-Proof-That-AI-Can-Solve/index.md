@@ -1,6 +1,6 @@
 ---
 title: "Fun has no proof that AI can solve"
-description: "What my AI game design experiments revealed about the difference between finding a winning route and enjoying the choice."
+description: "An AI can propose a proof and have it checked. What can it check when I ask it to make a game fun?"
 date: 2026-12-11
 draft: true
 tags:
@@ -9,36 +9,22 @@ tags:
   - game-design
 ---
 
-# AI Can Solve any Problem
+The nice thing about asking an LLM for a proof is that I don't have to take its word for it. The model is trained to predict what is statistically likely to come next, and it can write something that looks like a proof without proving anything. A separate checker can reject it if the steps don't follow, and the model can try again. That doesn't mean it'll find a proof. It means I know what would count as one if it did.
 
-In theory, AI can solve any problem. If you give it enough time and context then it can solve any problem. If you define the problem well enough and give it enough guidance to verify its solution then the problem can be solved. It just takes time. The AI generates solutions, verifies the solutions, and presents the solution that is verified to solve the problem.  
+I don't have a proof checker for fun. I can tell an AI that fun means solving a challenging problem, but challenging to whom? I can have it check whether a game is winnable, how long it lasts, or whether the player has more than one route. Maybe I can approximate fun that way. But a dull game can pass all those checks, and none of them would tell the model to try again.
 
-I may have laid it on a bit thick, but the point is this only works  if the solution can be verified by the AI. You cannot verify fun through a process the AI understands. It can say "fun is solving a problem" then it defines a problem and verifies it can be solved. You can tell it that "fun is solving a challenging problem" and it can get better at this, but "challenging" to whom? Except this isn't the only part of what makes it fun. This is the same basic argument people have with art and music. 
+I'm not arguing against AI. I've made games, art, and music with it. What's worked for me is breaking the work into smaller problems where I can check the answers. Even when those answers are right, I still have to play the game, look at the art, or listen to the music and decide whether I like what we made.
 
-The basic problem I've found is that AI wants to complete the task as efficiently as possible. This means it generates a solution using the most likely answer. The best fun is not the most likely answer. There is no algorithm for it. There is nothing you can ask the AI to proof there is fun.
+## What I could check
 
-I'm not arguing against AI. I'm defining a line. I've made art, music, and fun with AI, but AI did not do that without direct human judgement. AI can solve any problem if you can define the problem well and you have some method of validating the solution. In the case of fun you need to define many small problems to build to the final solution that is fun. Same with art and music.
+In [*Shattered Worlds*](https://github.com/rjroy/shattered-worlds), a survival horror deckbuilder, I wanted you to last long enough to escape. The AI kept building worlds around a winning solution, and I kept having to explain that the point was not to lose. As I wrote in [*What Building a Game with AI Taught Me*](/writing/building-a-game-with-ai/), the AI did build me a simulator that could estimate the odds of getting through a world. That told me which worlds needed a closer look, but I still had to play them to see how it felt to barely get out.
 
-# Before the Experiment
+I put together a small catalog of writing on what makes games fun and asked the AI to make one. It asked what I liked to play, and we ended up with *Borrowed Turns*, where you can steal an enemy's announced attack and send it somewhere else. The AI verified a full-health win in one version of the fight. To me it felt like one of those sliding puzzles where you put a scrambled picture back together. It was interesting to figure out, but once I saw the trick, there wasn't much risk or much reason to try anything else.
 
-I built some games with AI. The biggest battle I had with it was defining that the level we were building doesn't need to have a pre-defined solution that makes it winnable. This was most evident in the [*Shattered Worlds*](https://github.com/rjroy/shattered-worlds) game. This game is essentially a survival horror deck builder. Which means its not about winning, its about surviving long enough to escale. Every time we built a new world (there are 15) it took significant back and forth to rebalance it from what the AI had built to make it not "you win!"
+Then I gave it less direction. I set a `/goal` to make something fun to play for a few minutes, and it made *Last Light on the Rink*. You skate around, cut grooves in the ice for other skaters to follow, and try to follow a groove yourself. Then the skaters go to center ice and bow. It lasted a few minutes because it ran on timers. It reminded me of a spinning top: fun to play with for a little while, without anything to win. Once I'd seen what I could do on the ice, that was about it.
 
-# Run the Experiment
+For [*Barnaby's Order of Last Resort*](https://github.com/rjroy/order-of-last-resort), we landed on the idea that the adventurers kicked out of other guilds are the ones who save the day. You're a hero because of the choices you make. The AI built balance tools that helped me place missions in a run, but it also made missions where the objective was one square away. Sometimes you had to beat an enemy before you took that step. Those missions were solvable. I wasn't sure there was much to decide.
 
-I didn't just jump straight to "AI cannot generate fun". I started with research and experiments. There are lots of articles and thoughts about "what makes a game fun." I built a small catalog of this research, and I admit this isn't exhaustive. Then I started to ask it to make a fun game.
+For that game I kept coming back to whether there was more than one way to solve a mission. That's something I could ask the AI to check. But two routes can amount to the same decision, and counting them doesn't tell me if I have a reason to take one over the other.
 
-The conversation started with the AI asking me what I like in a game. After a little back and forth on that, I let it propose a mechanic. Then let it build the gameplay and the levels. It made a mechanic, and it made a playable game. The problem was it got a lot of little things wrong. I'd equate the game it made to a scrabbled image slide puzzle. So it built something that was fine for 30 seconds, but after that didn't sustained.
-
-*Borrowed Turns* is the game we started with. The AI came up with the idea of stealing and redirecting an enemy's announced attack. It also verified a full-health win in one version of the fight. I saw the puzzle, solved the puzzle, and realized that maybe we could build maybe a dozen of these puzzles but it wasn't really what I'd call fun. It was interesting. But if we tried to build past a dozen of these puzzles they'd just be the repeation. There was also no real risk which ultimiately meant there wasn't actually any choice.
-
-I had fiddled with *Borrowed Turns* game for a couple of nights before I decided it wasn't going to be molded into something fun. Then I just set a `/goal` and told it to make a fun game. When I woke up it built an *Last Light on the Rink*. I had asked for a few minutes experience. So it built a game that was literally a set of timers. The first segment was practice where you skated around the rink. This gives the player a chance to master the controls. Then the second segment has additional skaters enter the ice rink. The player can make a groove in the ice and tell one of the two skaters to follow the groove. The player can also attempt to follow a groove (it was nearly impossible). The third segment has the skaters automatically go to center ice and bow. This a toy and not a game. You cannot lose. But was it fun? I admit there was something there. For the couple of minutes you tried to master it. But then you realize you've seen everything the experience has to offer. It's really not much more interesting than a spinning top. Maybe it can become a game like BeyBlades did for spinning tops. Just not without some human intervention.
-
-# Try Again
-
-I then continued this by given tighter direction and built out [*Barnaby's Order of Last Resort*](https://github.com/rjroy/order-of-last-resort). I iterated with the AI to come to the core concept: the adventures kicked out of other adventuring guilds save the day. The game is made up of heroes, opponents, tactical missions, abilties, adventure perks, and guild upgrades. The AI can help with any one of these and get it 80% there about 50% of the time. But it still doesn't know what fun is. It knows what a solvable mission is, not what a fun mission is.
-
-I had it build tools for determining balance which helped me distrubuted the missions during the roguelite runs. The tool could not tell me if it was fun. Fun for the game I was making came down to "is there more than 1 solution." Or at least that's the rubric I was using. Because in a game about choices (you are a hero because of the choices you make) then making your own choice is the fun. It built quite a lot of missions where the hero had to go from point A to point B and placed them 1 square apart. Or put an enemy on one of the squares you need to defeat then take 1 step. It balanced around 4 turn wins. Most of the problems it was having was around time and space. Maybe these go away as the AI gets better, but I still think we will have one problem.
-
-# Choice is the Point
-
-Let's be reductive, a game is about mastery of choice. Look at many of the most popular games. They are popular because of the choices the players can make. Then look at games that are about skill where they have E-Sports defined around them. They are all about making the right choice in the moment. Sure its reaction time, and agilty, but the real skill in the end is choice. An LLM generates the statisically most likely next answer. It assumes 1 solution. That's not choice. Maybe this is the next path of this journey. How do you define the 1 solution as presenting N solutions?
+What do I ask the AI to prove when the point isn't that I have two ways to win, but that I'd have to think about which one I'd take?
