@@ -2,46 +2,43 @@
 title: "Fun has no proof that AI can solve"
 description: "What my AI game design experiments revealed about the difference between finding a winning route and enjoying the choice."
 date: 2026-12-11
+draft: true
 tags:
   - writing
   - ai-development
   - game-design
 ---
 
-These are notes for an article, not the article yet.
+# AI Can Solve any Problem
 
-I've run a lot of experiments to see if AI can develop a game that's fun. The Thoughtloom report picked up a few of them. It isn't the whole story. I used AI to shape ideas and build *Barnaby's Order of Last Resort*. It helped me make a game. I still don't think it knows what fun is.
+In theory, AI can solve any problem. If you give it enough time and context then it can solve any problem. If you define the problem well enough and give it enough guidance to verify its solution then the problem can be solved. It just takes time. The AI generates solutions, verifies the solutions, and presents the solution that is verified to solve the problem.  
 
-The fundamental problem, as I see it, is that an LLM is built to give an expected response. Fun isn't what's expected or what's common. I don't mean that fun has to surprise me every time. I mean that giving me the answer most people would recognize as fun isn't the same as making something I have fun playing.
+I may have laid it on a bit thick, but the point is this only works  if the solution can be verified by the AI. You cannot verify fun through a process the AI understands. It can say "fun is solving a problem" then it defines a problem and verifies it can be solved. You can tell it that "fun is solving a challenging problem" and it can get better at this, but "challenging" to whom? Except this isn't the only part of what makes it fun. This is the same basic argument people have with art and music. 
 
-I don't think this is about whether the next model will be better at interpreting what I mean by fun. Fun doesn't have an interpretation. It just is. I play the game and either I have fun or I don't. Someone else can play the same game and feel differently.
+The basic problem I've found is that AI wants to complete the task as efficiently as possible. This means it generates a solution using the most likely answer. The best fun is not the most likely answer. There is no algorithm for it. There is nothing you can ask the AI to proof there is fun.
 
-What the AI can answer: Does this mission actually have a choice? How are these two heroes different, really? Those are useful questions. If the same plan works with either hero, that's something I can look at. But returning the greatest common denominator gets you route calculus. It can tell me which routes work. It can't tell me if I enjoy deciding which one to take. That's not a balance problem.
+I'm not arguing against AI. I'm defining a line. I've made art, music, and fun with AI, but AI did not do that without direct human judgement. AI can solve any problem if you can define the problem well and you have some method of validating the solution. In the case of fun you need to define many small problems to build to the final solution that is fun. Same with art and music.
 
-*Borrowed Turns* is one example to come back to. The AI came up with the idea of stealing and redirecting an enemy's announced attack. It also verified a full-health win in one version of the fight. When I played it, it felt impossible to lose, and I wasn't sure the choices were interesting. Coming up with the mechanic and knowing whether it was fun to play were two different things.
+# Before the Experiment
 
-Still to add: more of the experiments the report didn't cover, and a concrete example from *Barnaby* of what the AI could tell me about a mission versus what I learned by playing it.
+I built some games with AI. The biggest battle I had with it was defining that the level we were building doesn't need to have a pre-defined solution that makes it winnable. This was most evident in the [*Shattered Worlds*](https://github.com/rjroy/shattered-worlds) game. This game is essentially a survival horror deck builder. Which means its not about winning, its about surviving long enough to escale. Every time we built a new world (there are 15) it took significant back and forth to rebalance it from what the AI had built to make it not "you win!"
 
-## Experiment notes from the Thoughtloom report
+# Run the Experiment
 
-### Borrowed Turns
+I didn't just jump straight to "AI cannot generate fun". I started with research and experiments. There are lots of articles and thoughts about "what makes a game fun." I built a small catalog of this research, and I admit this isn't exhaustive. Then I started to ask it to make a fun game.
 
-- The AI proposed stealing and redirecting an enemy's announced attack. I picked that hook and shaped the brief. The early variants mostly changed the restrictions on Capture, not what I could do with it. I pointed out the difference.
-- In a later fight the AI verified a full-health win. Playing it, I felt like I couldn't lose, and I wasn't sure the choices were interesting.
-- My next revision changed three things together: arm Capture before using it, take a hit to acquire the attack, and lose access to it when the enemy it came from dies. My note afterward: “That felt good. It was engaging, but not really repeatable. Which I think is fine.” I didn't test which of those three changes made the difference. I also didn't test whether anyone else would choose to play again.
-- In six later Capture/Shine trials, every opponent had a verified winning route. Anchor and Puller had different effects, but the same short sequence worked against both. That doesn't make the opponents equivalent. It gives me a better question: what situation would actually make me change my plan? There's no recorded human play for those six trials.
+The conversation started with the AI asking me what I like in a game. After a little back and forth on that, I let it propose a mechanic. Then let it build the gameplay and the levels. It made a mechanic, and it made a playable game. The problem was it got a lot of little things wrong. I'd equate the game it made to a scrabbled image slide puzzle. So it built something that was fine for 30 seconds, but after that didn't sustained.
 
-### Barnaby's Order of Last Resort
+*Borrowed Turns* is the game we started with. The AI came up with the idea of stealing and redirecting an enemy's announced attack. It also verified a full-health win in one version of the fight. I saw the puzzle, solved the puzzle, and realized that maybe we could build maybe a dozen of these puzzles but it wasn't really what I'd call fun. It was interesting. But if we tried to build past a dozen of these puzzles they'd just be the repeation. There was also no real risk which ultimiately meant there wasn't actually any choice.
 
-- In the bridge rescue, direct control had an advantage because the standing orders couldn't rescue anyone. Adding a rescue action gave the player a reason to consider delegation. Using the same projected board for Forecast and targeting meant the player could act on what the forecast showed.
-- Now delegation works. That still leaves the design question: does spending my one override feel like a clever use of this company, or am I just correcting its mistakes? These details came from Thoughtloom's summary of the project write-up, not from a playtest record. I need my own play example here.
+I had fiddled with *Borrowed Turns* game for a couple of nights before I decided it wasn't going to be molded into something fun. Then I just set a `/goal` and told it to make a fun game. When I woke up it built an *Last Light on the Rink*. I had asked for a few minutes experience. So it built a game that was literally a set of timers. The first segment was practice where you skated around the rink. This gives the player a chance to master the controls. Then the second segment has additional skaters enter the ice rink. The player can make a groove in the ice and tell one of the two skaters to follow the groove. The player can also attempt to follow a groove (it was nearly impossible). The third segment has the skaters automatically go to center ice and bow. This a toy and not a game. You cannot lose. But was it fun? I admit there was something there. For the couple of minutes you tried to master it. But then you realize you've seen everything the experience has to offer. It's really not much more interesting than a spinning top. Maybe it can become a game like BeyBlades did for spinning tops. Just not without some human intervention.
 
-### Shattered Worlds
+# Try Again
 
-- The AI kept trying to make the game winnable. I was trying to make a game about surviving without losing. Those aren't the same goal.
-- The AI built a card-counting simulation that helped me see which worlds had poor odds. That was useful. It couldn't tell me what kind of pressure made a world worth playing. I made the final tweaks after playing repeatedly.
-- Source: [What Building a Game with AI Taught Me](../Building-A-Game-With-AI/index.md).
+I then continued this by given tighter direction and built out [*Barnaby's Order of Last Resort*](https://github.com/rjroy/order-of-last-resort). I iterated with the AI to come to the core concept: the adventures kicked out of other adventuring guilds save the day. The game is made up of heroes, opponents, tactical missions, abilties, adventure perks, and guild upgrades. The AI can help with any one of these and get it 80% there about 50% of the time. But it still doesn't know what fun is. It knows what a solvable mission is, not what a fun mission is.
 
-### A test I haven't run
+I had it build tools for determining balance which helped me distrubuted the missions during the roguelite runs. The tool could not tell me if it was fun. Fun for the game I was making came down to "is there more than 1 solution." Or at least that's the rubric I was using. Because in a game about choices (you are a hero because of the choices you make) then making your own choice is the fun. It built quite a lot of missions where the hero had to go from point A to point B and placed them 1 square apart. Or put an enemy on one of the squares you need to defeat then take 1 step. It balanced around 4 turn wins. Most of the problems it was having was around time and space. Maybe these go away as the AI gets better, but I still think we will have one problem.
 
-Take one short Barnaby mission. Have the AI find a pair of heroes that look interchangeable, or an override that seems obvious to spend. Have it suggest one rule change and predict what decision will change. Let players try both versions. Record what they chose, what else they considered, whether they enjoyed the choice, and whether they chose to go again. Those are different questions. Keep track of who noticed the problem and who supplied the fix.
+# Choice is the Point
+
+Let's be reductive, a game is about mastery of choice. Look at many of the most popular games. They are popular because of the choices the players can make. Then look at games that are about skill where they have E-Sports defined around them. They are all about making the right choice in the moment. Sure its reaction time, and agilty, but the real skill in the end is choice. An LLM generates the statisically most likely next answer. It assumes 1 solution. That's not choice. Maybe this is the next path of this journey. How do you define the 1 solution as presenting N solutions?
